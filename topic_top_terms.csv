@@ -1,0 +1,41 @@
+topic,rank,term,coefficient
+account,1,to,1.4107169849674968
+account,2,my,0.8608128116466011
+account,3,by mistake,0.845428076922486
+account,4,mistake,0.845428076922486
+account,5,registered,0.845428076922486
+account,6,registered twice,0.845428076922486
+account,7,twice by,0.845428076922486
+account,8,work the,0.8134526819558521
+account,9,number,0.796474710302167
+account,10,possible already,0.7419983563278341
+billing,1,payment,1.465059743023523
+billing,2,was,1.1906221879276433
+billing,3,month,0.9410337144347652
+billing,4,team please,0.9395953840744837
+billing,5,not,0.8720511239328602
+billing,6,service thank,0.8366927545098976
+billing,7,fee,0.814414809273015
+billing,8,price,0.7930702279161096
+billing,9,work this,0.781948583460893
+billing,10,charged,0.7062114378075683
+device,1,router,1.0556920456941126
+device,2,sim,0.9596252820805606
+device,3,the router,0.9104295961213964
+device,4,of the,0.7942175000656374
+device,5,before this,0.7802592121689476
+device,6,afternoon same,0.7754088898116103
+device,7,modem,0.7559446013650604
+device,8,the modem,0.7559446013650604
+device,9,itself can,0.7503719838668664
+device,10,hello need,0.7058080294378584
+network,1,keeps,1.106203738563274
+network,2,dropping,0.8077475823994589
+network,3,keeps dropping,0.8077475823994589
+network,4,signal,0.8077475823994589
+network,5,signal keeps,0.8077475823994589
+network,6,the signal,0.8077475823994589
+network,7,any website,0.7832172855386296
+network,8,cannot reach,0.7832172855386296
+network,9,reach,0.7832172855386296
+network,10,reach any,0.7832172855386296

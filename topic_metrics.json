@@ -1,0 +1,139 @@
+{
+  "student_id": "S24072586",
+  "variant": 2,
+  "random_seed": 42,
+  "cleaning": "Remove trailing Ref KZ-... suffix and normalize whitespace.",
+  "features": "TF-IDF word unigrams and bigrams; min_df=2; sublinear term frequency.",
+  "split": "First fold of 5-fold StratifiedGroupKFold; group=casefolded cleaned text.",
+  "development_rows": 1272,
+  "holdout_rows": 328,
+  "unique_cleaned_texts": 1463,
+  "model_selection_cv": {
+    "logistic_C1": {
+      "fold_macro_f1": [
+        0.8539637933519588,
+        0.8282699973596594,
+        0.806764977792688
+      ],
+      "mean": 0.829666256168102,
+      "std": 0.019294113118507285
+    },
+    "logistic_C4": {
+      "fold_macro_f1": [
+        0.8466375026673058,
+        0.8217984251655721,
+        0.7985700741096726
+      ],
+      "mean": 0.8223353339808502,
+      "std": 0.019627117725954803
+    },
+    "linear_svc_C0.5": {
+      "fold_macro_f1": [
+        0.8472931281961278,
+        0.8330714831244361,
+        0.8115381114285811
+      ],
+      "mean": 0.8306342409163817,
+      "std": 0.014698308705367598
+    },
+    "linear_svc_C1": {
+      "fold_macro_f1": [
+        0.838391770501304,
+        0.8354331266435087,
+        0.8104547835183651
+      ],
+      "mean": 0.8280932268877259,
+      "std": 0.012530613359287434
+    },
+    "linear_svc_C2": {
+      "fold_macro_f1": [
+        0.8411150472334683,
+        0.8242210441889635,
+        0.8034247482433151
+      ],
+      "mean": 0.8229202798885823,
+      "std": 0.015414466156085226
+    }
+  },
+  "selected_model": "linear_svc_C0.5",
+  "holdout_macro_f1": 0.8458354295676498,
+  "holdout_classification_report": {
+    "account": {
+      "precision": 0.9420289855072463,
+      "recall": 0.8125,
+      "f1-score": 0.87248322147651,
+      "support": 80.0
+    },
+    "billing": {
+      "precision": 0.8240740740740741,
+      "recall": 0.9175257731958762,
+      "f1-score": 0.8682926829268293,
+      "support": 97.0
+    },
+    "device": {
+      "precision": 0.7419354838709677,
+      "recall": 0.8518518518518519,
+      "f1-score": 0.7931034482758621,
+      "support": 54.0
+    },
+    "network": {
+      "precision": 0.8876404494382022,
+      "recall": 0.8144329896907216,
+      "f1-score": 0.8494623655913979,
+      "support": 97.0
+    },
+    "accuracy": 0.850609756097561,
+    "macro avg": {
+      "precision": 0.8489197482226227,
+      "recall": 0.8490776536846123,
+      "f1-score": 0.8458354295676498,
+      "support": 328.0
+    },
+    "weighted avg": {
+      "precision": 0.8581193407021426,
+      "recall": 0.850609756097561,
+      "f1-score": 0.8513673281441627,
+      "support": 328.0
+    }
+  },
+  "confusion_matrix_label_order": [
+    "account",
+    "billing",
+    "device",
+    "network"
+  ],
+  "holdout_confusion_matrix": [
+    [
+      65,
+      5,
+      5,
+      5
+    ],
+    [
+      1,
+      89,
+      5,
+      2
+    ],
+    [
+      1,
+      4,
+      46,
+      3
+    ],
+    [
+      2,
+      10,
+      6,
+      79
+    ]
+  ],
+  "predicted_topic_counts": {
+    "billing": 388,
+    "network": 366,
+    "account": 241,
+    "device": 205
+  },
+  "limitation": "Grouped historical validation cannot guarantee performance on next-quarter messages.",
+  "output_rows": 1200
+}

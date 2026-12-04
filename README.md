@@ -128,3 +128,30 @@ Median absolute prediction error is 174.4 tenge. The smallest selected error is
 2,644.0 tenge, versus 827.3 tenge for the largest unselected error. This separation
 supports the review list but does not establish the true number of wrong records,
 since the error labels are hidden. This script can run independently of clustering.
+
+## Part C: support message topics
+
+```bash
+python train_topics.py
+```
+
+This creates `topics.csv` (1,200 message IDs and predicted topics),
+`topic_top_terms.csv` (the 10 largest positive coefficients for each topic), and
+`topic_metrics.json` (model selection, holdout results and confusion matrix).
+
+The helpdesk reference suffix beginning with `Ref KZ-` is removed from both train
+and test. Only cleaned text is used as input, with TF-IDF word unigrams and
+bigrams. Identical cleaned texts are grouped after case normalization. The first
+fold of a shuffled, stratified 5-fold group split (seed 42) reserves 328 messages
+for evaluation; their duplicate groups never occur in the development set.
+
+Grouped 3-fold CV on the other 1,272 messages compares logistic regression
+(C=1 and 4) with LinearSVC (C=0.5, 1 and 2), fitting TF-IDF only within the training
+fold. LinearSVC with C=0.5 has the best mean macro-F1 (0.8306). One evaluation on
+the untouched holdout gives macro-F1 0.8458. The model is then refitted on all
+1,600 labeled messages to predict the test set.
+
+High-weight terms include registration phrases (account), payment and fee words
+(billing), router/SIM/modem words (device), and signal/dropping/reach phrases
+(network). Some generic words and greetings also have large coefficients, so
+template dependence remains a limitation even after removing system codes.
