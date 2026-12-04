@@ -37,3 +37,26 @@ git add . && git commit -m "Starter files"
 ```
 
 All data in this task is synthetic: it was generated for the exam and describes no real customer or company.
+
+## My solution: data inspection
+
+Student ID: `S24072586`. Assigned variant: `24072586 % 4 = 2`.
+All four starter folders are preserved; the code reads only `data/variant_2`.
+
+Run from the project folder with the virtual environment activated:
+
+```bash
+python inspect_data.py
+```
+
+The script checks the table schemas, row counts, unique identifiers, train/test
+identifier separation and target labels. It prints missing-value counts, class
+distributions and usage feature ranges without changing the source files.
+
+Modeling decisions to address in the next stages:
+
+- Part A: exclude identifiers and `days_since_last_login`. The latter is measured
+  at export, which is after the outcome period in training but at the snapshot in test.
+- Part B: cluster behavioral features; exclude `customer_id` and `account_number`,
+  and account for the different feature scales.
+- Part C: remove the system reference suffix so predictions use the message content.
