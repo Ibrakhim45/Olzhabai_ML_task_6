@@ -105,3 +105,26 @@ stability, not accuracy against the hidden customer types.
 Segments are numbered by increasing median monthly spending: 0 budget (300),
 1 voice-heavy (610), 2 roaming (387), 3 data-heavy (703).
 Source records are preserved, and every customer receives one segment.
+
+## Part B: suspicious records
+
+```bash
+python find_unusual.py
+```
+
+This creates `unusual.csv` (one `customer_id` column and exactly 40 rows),
+`unusual_diagnostics.csv` (all 2,000 records ranked with expected bills and
+residuals), and `unusual_metrics.json` (method and diagnostic statistics).
+
+A Huber regression predicts monthly spending from data usage, voice minutes,
+roaming days and top-up counts. Identifiers are excluded. Five-fold cross-fitting
+with seed 42 predicts each record using only the other folds; scaling is fitted
+within each fold. Huber loss reduces the influence of erroneous records on the fit.
+The anomaly score is the absolute billing residual divided by a common robust
+residual scale (1.4826 times the median absolute deviation). The 40 highest
+scores are selected; both unexpectedly high and unexpectedly low bills are checked.
+
+Median absolute prediction error is 174.4 tenge. The smallest selected error is
+2,644.0 tenge, versus 827.3 tenge for the largest unselected error. This separation
+supports the review list but does not establish the true number of wrong records,
+since the error labels are hidden. This script can run independently of clustering.

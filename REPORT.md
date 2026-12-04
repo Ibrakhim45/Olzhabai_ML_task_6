@@ -19,7 +19,7 @@ Variant: 2
    Segment 1: 610 voice-heavy customers; medians 893 voice minutes, 8.2 GB, 8,201.5 tenge.
    Segment 2: 387 roaming customers; medians 9 roaming days, 19.6 GB, 8,642 tenge.
    Segment 3: 703 data-heavy customers; medians 40.7 GB, 153 voice minutes, 8,676 tenge.
-3. How I decided which records are suspicious:
+3. Ranked absolute billing residuals from 5-fold cross-fitted Huber regression on data_gb, voice_min, roaming_days and topups_per_month (scaled within folds); selected the top 40, minimum residual 2,644 tenge vs 827 for the next record; errors are unconfirmed without labels.
 
 ## Part C — Support messages
 

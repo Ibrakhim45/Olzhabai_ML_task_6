@@ -1,0 +1,25 @@
+{
+  "student_id": "S24072586",
+  "variant": 2,
+  "random_seed": 42,
+  "method": "5-fold cross-fitted StandardScaler + HuberRegressor",
+  "predictors": [
+    "data_gb",
+    "voice_min",
+    "roaming_days",
+    "topups_per_month"
+  ],
+  "predicted_column": "monthly_spend_tg",
+  "excluded_columns": [
+    "customer_id",
+    "account_number"
+  ],
+  "score": "Absolute out-of-fold billing residual divided by 1.4826 * residual MAD.",
+  "selection": "40 highest scores; stable input order breaks ties.",
+  "robust_residual_scale_tg": 257.8343239693629,
+  "median_absolute_error_tg": 174.35314319412828,
+  "smallest_selected_absolute_error_tg": 2644.047867496123,
+  "largest_unselected_absolute_error_tg": 827.2761338369382,
+  "selected_records": 40,
+  "limitation": "Atypical billing relationships are suspicious, not confirmed errors; no error labels are available."
+}
