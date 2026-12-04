@@ -83,3 +83,25 @@ choose the model. All outputs are written to the project root.
 Selected model: histogram gradient boosting with 7 leaves; mean CV precision at
 10%: 0.5146. Holdout precision at 10%: 0.5333 (64 of 120). This is a local estimate,
 not a measured score on the hidden September labels.
+
+## Part B: customer segments
+
+```bash
+python segment_customers.py
+```
+
+This creates `segments.csv` (2,000 customer IDs and integer segment labels),
+`segment_profiles.csv` (group sizes and original-unit feature medians), and
+`segment_metrics.json` (candidate scores and stability checks).
+
+Only monthly spending, data usage, voice minutes, roaming days and top-up counts
+are used. Customer IDs and billing account numbers are excluded. KMeans compares
+2 to 8 clusters with standard scaling and log1p followed by standard scaling.
+The highest silhouette selects standard scaling and 4 clusters (0.5457).
+Each fit uses 30 initializations, with seed 42 for selection. Five additional
+seeds give the same grouping (agreement ARI 1.0000). This agreement measures
+stability, not accuracy against the hidden customer types.
+
+Segments are numbered by increasing median monthly spending: 0 budget (300),
+1 voice-heavy (610), 2 roaming (387), 3 data-heavy (703).
+Source records are preserved, and every customer receives one segment.

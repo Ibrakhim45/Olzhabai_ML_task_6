@@ -1,0 +1,124 @@
+{
+  "student_id": "S24072586",
+  "variant": 2,
+  "random_seed": 42,
+  "features": [
+    "monthly_spend_tg",
+    "data_gb",
+    "voice_min",
+    "roaming_days",
+    "topups_per_month"
+  ],
+  "excluded_columns": {
+    "customer_id": "Identifier, retained only to match output rows.",
+    "account_number": "Billing identifier, not a behavioral measurement."
+  },
+  "method": "KMeans with n_init=30",
+  "selection": "Highest silhouette over k=2..8 and standard/log1p+standard scaling.",
+  "comparison": [
+    {
+      "transform": "standard",
+      "groups": 2,
+      "silhouette": 0.33457727112569025
+    },
+    {
+      "transform": "standard",
+      "groups": 3,
+      "silhouette": 0.4336783475740948
+    },
+    {
+      "transform": "standard",
+      "groups": 4,
+      "silhouette": 0.5457195866379736
+    },
+    {
+      "transform": "standard",
+      "groups": 5,
+      "silhouette": 0.4794753554756928
+    },
+    {
+      "transform": "standard",
+      "groups": 6,
+      "silhouette": 0.3958140276977848
+    },
+    {
+      "transform": "standard",
+      "groups": 7,
+      "silhouette": 0.3765338067997932
+    },
+    {
+      "transform": "standard",
+      "groups": 8,
+      "silhouette": 0.3603963402278044
+    },
+    {
+      "transform": "log_standard",
+      "groups": 2,
+      "silhouette": 0.43035259894924843
+    },
+    {
+      "transform": "log_standard",
+      "groups": 3,
+      "silhouette": 0.3833225010757535
+    },
+    {
+      "transform": "log_standard",
+      "groups": 4,
+      "silhouette": 0.47909398209177856
+    },
+    {
+      "transform": "log_standard",
+      "groups": 5,
+      "silhouette": 0.43662660243864526
+    },
+    {
+      "transform": "log_standard",
+      "groups": 6,
+      "silhouette": 0.3743930055846467
+    },
+    {
+      "transform": "log_standard",
+      "groups": 7,
+      "silhouette": 0.37788684119935073
+    },
+    {
+      "transform": "log_standard",
+      "groups": 8,
+      "silhouette": 0.33821872718460194
+    }
+  ],
+  "selected": {
+    "transform": "standard",
+    "groups": 4,
+    "silhouette": 0.5457195866379736
+  },
+  "seed_stability": [
+    {
+      "seed": 7,
+      "agreement_ari": 1.0
+    },
+    {
+      "seed": 21,
+      "agreement_ari": 1.0
+    },
+    {
+      "seed": 84,
+      "agreement_ari": 1.0
+    },
+    {
+      "seed": 123,
+      "agreement_ari": 1.0
+    },
+    {
+      "seed": 2026,
+      "agreement_ari": 1.0
+    }
+  ],
+  "segment_sizes": {
+    "0": 300,
+    "1": 610,
+    "2": 387,
+    "3": 703
+  },
+  "limitation": "Internal silhouette and seed agreement do not measure hidden customer-type ARI."
+}

@@ -13,8 +13,12 @@ Variant: 2
 
 ## Part B — Customer types, and records to check
 
-1. What I did to the columns before clustering, and why:
-2. How I chose the number of groups, and one line per group:
+1. Standardized monthly_spend_tg, data_gb, voice_min, roaming_days and topups_per_month so units do not dominate distances; excluded customer_id and account_number (identifiers).
+2. KMeans: compared k=2..8 with standard and log1p+standard scaling; chose 4 groups with standard scaling (highest silhouette 0.5457); seed agreement ARI=1.0000 across 5 other seeds, not hidden-label ARI.
+   Segment 0: 300 budget customers; medians 2,976.5 tenge, 4.1 GB, 126 voice minutes.
+   Segment 1: 610 voice-heavy customers; medians 893 voice minutes, 8.2 GB, 8,201.5 tenge.
+   Segment 2: 387 roaming customers; medians 9 roaming days, 19.6 GB, 8,642 tenge.
+   Segment 3: 703 data-heavy customers; medians 40.7 GB, 153 voice minutes, 8,676 tenge.
 3. How I decided which records are suspicious:
 
 ## Part C — Support messages
