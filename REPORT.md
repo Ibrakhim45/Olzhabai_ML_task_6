@@ -5,9 +5,11 @@ Variant: 2
 
 ## Part A — Who will leave?
 
-1. Columns used, and every column left out with its reason:
-2. My estimate of precision at 10 %, and how I got it:
-3. One limit of my model:
+1. Used: city, plan, contract, age, tenure_months, monthly_fee_tg, data_used_gb, support_calls_90d, late_payments_12m, outages_90d.
+   Excluded customer_id (identifier), days_since_last_login (export-date measurement leaks post-snapshot information in train), and churned (target, not a feature).
+2. Precision at 10%: 0.5333 (64 leavers among the top 120) on a stratified 20% holdout, seed 42.
+   Selected HistGradientBoosting (7 leaves) by 3-fold CV on the other 80% (mean 0.5146); preprocessing was fitted within each fold, and the holdout was not used for selection.
+3. Limit: a random June holdout cannot measure distribution changes between June and September; the hidden-test score may differ.
 
 ## Part B — Customer types, and records to check
 

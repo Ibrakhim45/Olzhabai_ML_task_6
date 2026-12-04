@@ -1,0 +1,69 @@
+{
+  "student_id": "S24072586",
+  "variant": 2,
+  "random_seed": 42,
+  "features": [
+    "city",
+    "plan",
+    "contract",
+    "age",
+    "tenure_months",
+    "monthly_fee_tg",
+    "data_used_gb",
+    "support_calls_90d",
+    "late_payments_12m",
+    "outages_90d"
+  ],
+  "excluded_columns": {
+    "customer_id": "Identifier; retained only for output matching.",
+    "days_since_last_login": "Measured at export, after the outcome period in train; temporal leakage.",
+    "churned": "Target label, never an input feature."
+  },
+  "development_rows": 4800,
+  "holdout_rows": 1200,
+  "model_selection_cv": {
+    "logistic_regression": {
+      "fold_precision_at_10_percent": [
+        0.46875,
+        0.4875,
+        0.525
+      ],
+      "mean": 0.4937500000000001,
+      "std": 0.023385358667337142
+    },
+    "hist_gradient_boosting_15": {
+      "fold_precision_at_10_percent": [
+        0.4875,
+        0.5125,
+        0.5
+      ],
+      "mean": 0.5,
+      "std": 0.010206207261596562
+    },
+    "hist_gradient_boosting_7": {
+      "fold_precision_at_10_percent": [
+        0.49375,
+        0.53125,
+        0.51875
+      ],
+      "mean": 0.5145833333333333,
+      "std": 0.015590239111558084
+    },
+    "random_forest": {
+      "fold_precision_at_10_percent": [
+        0.4875,
+        0.53125,
+        0.48125
+      ],
+      "mean": 0.5,
+      "std": 0.02224391302506523
+    }
+  },
+  "selected_model": "hist_gradient_boosting_7",
+  "holdout_precision_at_10_percent": 0.5333333333333333,
+  "holdout_top_count": 120,
+  "holdout_top_leavers": 64,
+  "holdout_churn_rate": 0.14833333333333334,
+  "limitation": "Random June holdout cannot measure June-to-September distribution shift.",
+  "output_rows": 4000
+}

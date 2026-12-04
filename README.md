@@ -60,3 +60,26 @@ Modeling decisions to address in the next stages:
 - Part B: cluster behavioral features; exclude `customer_id` and `account_number`,
   and account for the different feature scales.
 - Part C: remove the system reference suffix so predictions use the message content.
+
+## Part A: churn scores
+
+```bash
+python train_churn.py
+```
+
+This creates `churn_scores.csv` (4,000 customer IDs and scores) and
+`churn_metrics.json` (model comparisons, features and validation results).
+The script excludes `customer_id` and `days_since_last_login` from the inputs;
+`churned` is the target. Numeric features are imputed and standardized, and
+categorical features are imputed and one-hot encoded inside each fitted pipeline.
+
+With seed 42, a stratified split reserves 1,200 rows as a holdout. Three-fold
+cross-validation on the other 4,800 rows compares logistic regression, two
+histogram gradient boosting configurations and a random forest by precision at
+10%. The selected model is evaluated once on the holdout, then refitted on all
+6,000 training rows to predict the test customers. The holdout is not used to
+choose the model. All outputs are written to the project root.
+
+Selected model: histogram gradient boosting with 7 leaves; mean CV precision at
+10%: 0.5146. Holdout precision at 10%: 0.5333 (64 of 120). This is a local estimate,
+not a measured score on the hidden September labels.
